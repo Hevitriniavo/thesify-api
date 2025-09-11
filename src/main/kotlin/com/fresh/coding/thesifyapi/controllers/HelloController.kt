@@ -10,6 +10,6 @@ class HelloController {
 
     @GetMapping("/hello")
     fun hello(): String {
-        return "Hello World"
+        return "Hello World from backend"
     }
 }

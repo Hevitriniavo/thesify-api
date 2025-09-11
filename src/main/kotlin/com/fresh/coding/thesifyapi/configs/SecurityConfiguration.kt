@@ -1,6 +1,7 @@
 package com.fresh.coding.thesifyapi.configs
 
 import com.fresh.coding.thesifyapi.utils.JwtAuthenticationFilter
+import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.http.HttpMethod
@@ -10,11 +11,14 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy
 import org.springframework.security.web.DefaultSecurityFilterChain
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter
+import org.springframework.web.cors.CorsConfigurationSource
 
 @Configuration
 @EnableWebSecurity
+@EnableConfigurationProperties(CorsProperties::class)
 class SecurityConfiguration(
-    private val authenticationProvider: AuthenticationProvider
+    private val authenticationProvider: AuthenticationProvider,
+    private val corsConfigurationSource: CorsConfigurationSource
 ) {
 
     @Bean
@@ -24,6 +28,7 @@ class SecurityConfiguration(
     ): DefaultSecurityFilterChain {
         http
             .csrf { it.disable() }
+            .cors { it.configurationSource(corsConfigurationSource) }
             .authorizeHttpRequests {
                 it
                     .requestMatchers("/api/auth", "/api/auth/refresh", "/error", "/api/hello")
@@ -41,4 +46,5 @@ class SecurityConfiguration(
 
         return http.build()
     }
+
 }

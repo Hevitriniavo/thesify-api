@@ -6,11 +6,7 @@ import com.fresh.coding.thesifyapi.dtos.auth.RefreshTokenRequest
 import com.fresh.coding.thesifyapi.dtos.auth.TokenResponse
 import com.fresh.coding.thesifyapi.services.auth.AuthenticationService
 import org.springframework.http.HttpStatus
-import org.springframework.web.bind.annotation.PostMapping
-import org.springframework.web.bind.annotation.RequestBody
-import org.springframework.web.bind.annotation.RequestHeader
-import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RestController
+import org.springframework.web.bind.annotation.*
 import org.springframework.web.server.ResponseStatusException
 
 @RestController
@@ -45,7 +41,7 @@ class AuthController(
     }
 
     private fun String.mapToTokenResponse(): TokenResponse =
-    TokenResponse(
-        token = this
-    )
+        TokenResponse(
+            token = this
+        )
 }

@@ -29,6 +29,17 @@ spring:
 server:
   port: 8080
 
+cors:
+  allowed-origins:
+    - 'http://localhost:5173'
+  allowed-methods:
+    - 'GET'
+    - 'POST'
+    - 'PUT'
+    - 'DELETE'
+    - 'PATCH'
+    - 'OPTIONS'
+
 jwt:
   key: ${JWT_KEY}
   access-token-expiration: 3600000
