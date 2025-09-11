@@ -1,4 +1,4 @@
-package com.fresh.coding.thesifyapi.configurations
+package com.fresh.coding.thesifyapi.configs
 
 import org.springframework.context.annotation.Configuration
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing
